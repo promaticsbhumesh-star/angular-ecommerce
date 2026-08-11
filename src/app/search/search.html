@@ -1,0 +1,21 @@
+@if (products().length > 0) {
+  <div class="result">
+    <h1>Search Results</h1>
+  </div>
+
+  @for (product of products(); track product.id) {
+    <div>
+      <img [src]="product.thumbnail" width="150">
+
+      <h2>{{ product.title }}</h2>
+
+      <p>${{ product.price }}</p>
+
+      <button type="button" (click)="addToCart(product)">
+        Add to Cart
+      </button>
+    </div>
+  }
+} @else {
+  <h1 class="empty">Type to search</h1>
+}

@@ -1,0 +1,25 @@
+<h1 class="heading">Your Cart</h1>
+
+@if (cart.items().length === 0) {
+  <p class="cart-empty">Your cart is empty.</p>
+} @else {
+  <div class="cart-list">
+    @for (item of cart.items(); track item.product.id) {
+      <div class="cart-item">
+        <img class="cart-item__thumb" [src]="item.product.thumbnail" width="80">
+        <div class="cart-item__info">
+          <h2 class="cart-item__title">{{ item.product.title }}</h2>
+          <p class="cart-item__price">${{ item.product.price }} x {{ item.quantity }}</p>
+        </div>
+        <div class="cart-item__controls">
+          <button type="button" class="qty-btn" (click)="cart.decreaseQuantity(item.product.id)">-</button>
+          <span class="qty-value">{{ item.quantity }}</span>
+          <button type="button" class="qty-btn" (click)="cart.increaseQuantity(item.product.id)">+</button>
+          <button type="button" class="remove-btn" (click)="cart.removeFromCart(item.product.id)">Remove</button>
+        </div>
+      </div>
+    }
+  </div>
+
+  <h3 class="cart-total">Total: ${{ cart.totalPrice() }}</h3>
+}
