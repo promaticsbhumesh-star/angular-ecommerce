@@ -1,0 +1,30 @@
+<p class="waste"></p>
+
+@if (product(); as p) {
+  <div class="product-detail">
+    <div class="media">
+      <img [src]="p.thumbnail" [alt]="p.title">
+    </div>
+    <div class="info">
+      <p class="eyebrow">{{ p.category }}</p>
+      <h1>{{ p.title }}</h1>
+      <p class="description">{{ p.description }}</p>
+
+      <div class="placard">
+        <div class="placard-row">
+          <div>
+            <p class="price-label">Price</p>
+            <p class="price">${{ p.price }}</p>
+          </div>
+          <span class="stock">{{ p.stock }} in stock</span>
+        </div>
+        <hr class="dotted">
+        <button class="add-to-cart" (click)="addToCart(p)">Add to cart</button>
+      </div>
+    </div>
+  </div>
+} @else {
+  <div class="empty-state">
+    <p>No product selected. Go back to the <a routerLink="/">home page</a>.</p>
+  </div>
+}

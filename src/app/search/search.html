@@ -1,21 +1,31 @@
+<div class="main">
+
+
+
 @if (products().length > 0) {
   <div class="result">
-    <h1>Search Results</h1>
+    <h1>Search results</h1>
+    <p class="count">{{ products().length }} items found</p>
   </div>
 
-  @for (product of products(); track product.id) {
-    <div>
-      <img [src]="product.thumbnail" width="150">
+  <div class="results-list">
+    @for (product of products(); track product.id) {
+      <div class="result-row" (click)="navigateToProduct(product)">
+        <div class="result-row__frame">
+          <img class="result-row__image" [src]="product.thumbnail" [alt]="product.title">
+        </div>
 
-      <h2>{{ product.title }}</h2>
+        <div class="result-row__body">
+          <h2 class="result-row__title">{{ product.title }}</h2>
+          <p class="result-row__price">${{ product.price }}</p>
+        </div>
 
-      <p>${{ product.price }}</p>
-
-      <button type="button" (click)="addToCart(product)">
-        Add to Cart
-      </button>
-    </div>
-  }
+        <button type="button" class="result-row__add" (click)="addToCart(product); $event.stopPropagation()">
+          Add to cart
+        </button>
+      </div>
+    }
+  </div>
 } @else {
   <h1 class="empty">Type to search</h1>
-}
+}</div>

@@ -1,8 +1,9 @@
 import { Component, computed, inject, signal } from '@angular/core';
-import { ActivatedRoute } from '@angular/router';
+import { ActivatedRoute, Router } from '@angular/router';
 import { HttpRequest } from '../http-request';
 import { Product } from '../../models/productinterface';
 import { Cart } from '../cart';
+import { SelectedProduct } from '../selected-product';
 
 @Component({
   selector: 'app-search',
@@ -15,6 +16,8 @@ export class Search {
   private readonly route = inject(ActivatedRoute);
 
   private readonly cart = inject(Cart);
+  selectedproduct = inject(SelectedProduct)
+  router = inject(Router)
 
 length = computed(() => this.cart.items().length);
   readonly products = signal<Product[]>([]);
@@ -42,4 +45,9 @@ length = computed(() => this.cart.items().length);
       error: () => this.products.set([]),
     });
   }
+  navigateToProduct(product : Product){
+    this.router.navigate(['/product'])
+    this.selectedproduct.set(product)
+  }
 }
+

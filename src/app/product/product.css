@@ -1,0 +1,155 @@
+.waste{
+    margin-top: 90px;
+}
+:host {
+  --ink-green: #1F3D2E;
+  --ink-green-dark: #152B20;
+  --ivory: #F6F1E7;
+  --card: #FFFFFF;
+  --ochre-dark: #8F651B;
+  --charcoal: #2B2A28;
+  --sage: #7C8B7A;
+  --line: #DAD3C2;
+  display: block;
+  background: var(--ivory);
+  padding: 48px 24px;
+  font-family: 'Inter', sans-serif;
+  color: var(--charcoal);
+}
+
+.product-detail {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 56px;
+  align-items: start;
+}
+
+.media {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--line);
+  padding: 20px;
+}
+.media img { display: block; width: 100%; height: auto; }
+.media::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid var(--line);
+  pointer-events: none;
+}
+
+.eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 34px;
+  line-height: 1.15;
+  margin: 0 0 16px;
+  color: var(--ink-green-dark);
+}
+
+.description {
+  font-size: 15px;
+  line-height: 1.7;
+  color: #4A4844;
+  margin: 0 0 28px;
+  max-width: 44ch;
+}
+
+.placard {
+  border: 1px solid var(--line);
+  background: var(--card);
+  padding: 20px 22px;
+  position: relative;
+}
+/* the two notches make it read as a hung tag rather than a plain box */
+.placard::before, .placard::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  width: 14px;
+  height: 14px;
+  background: var(--ivory);
+  border-radius: 50%;
+  transform: translateY(-50%);
+}
+.placard::before { left: -7px; }
+.placard::after { right: -7px; }
+
+.placard-row {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.price-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 11px;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  color: var(--sage);
+  margin: 0 0 4px;
+}
+
+.price {
+  font-family: 'Fraunces', serif;
+  font-weight: 500;
+  font-size: 28px;
+  color: var(--ochre-dark);
+  margin: 0;
+}
+
+.stock {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 12px;
+  color: var(--ink-green);
+}
+
+.dotted { border: none; border-top: 1px dashed var(--line); margin: 16px 0; }
+
+.add-to-cart {
+  width: 100%;
+  margin-top: 24px;
+  padding: 15px 20px;
+  background: var(--ink-green);
+  color: var(--ivory);
+  border: none;
+  font-family: 'Inter', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  letter-spacing: .02em;
+  cursor: pointer;
+  transition: background .15s ease;
+}
+.add-to-cart:hover { background: var(--ink-green-dark); }
+.add-to-cart {
+  transition: transform 0.1s ease; /* Makes the shrinking look smooth */
+}
+.add-to-cart:active{
+ transform: scale(0.95);
+}
+.add-to-cart:focus-visible { outline: 2px solid var(--ochre-dark); outline-offset: 3px; }
+
+.empty-state {
+  max-width: 520px;
+  margin: 120px auto;
+  text-align: center;
+}
+.empty-state p { font-size: 16px; color: #4A4844; line-height: 1.6; }
+.empty-state a { color: var(--ochre-dark); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 680px) {
+  .product-detail { grid-template-columns: 1fr; gap: 32px; }
+}
