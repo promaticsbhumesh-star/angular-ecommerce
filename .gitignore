@@ -1,15 +1,21 @@
-# See https://docs.github.com/get-started/getting-started-with-git/ignoring-files for more about ignoring files.
-new.txt
 # Compiled output
 /dist
 /tmp
 /out-tsc
 /bazel-out
 
-# Node
+# Angular cache
+/.angular
+/.angular/cache
+
+# Dependencies
 /node_modules
-npm-debug.log
-yarn-error.log
+
+# History
+.history/
+
+# Profiling files
+chrome-profiler-events*.json
 
 # IDEs and editors
 .idea/
@@ -20,28 +26,56 @@ yarn-error.log
 .settings/
 *.sublime-workspace
 
-# Visual Studio Code
+# VS Code
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
 !.vscode/launch.json
 !.vscode/extensions.json
 !.vscode/mcp.json
-.history/*
 
 # Miscellaneous
-/.angular/cache
 .sass-cache/
-/connect.lock
+.connect.lock
 /coverage
 /libpeerconnection.log
+npm-debug.log
+yarn-error.log
 testem.log
 /typings
-__screenshots__/
 
 # System files
 .DS_Store
 Thumbs.db
+.Spotlight-V100
+.Trashes
+ehthumbs.db
 
+# Compiled source
+*.com
+*.class
+*.dll
+*.exe
+*.o
+*.so
 
+# Archives / packages
+*.7z
+*.dmg
+*.gz
+*.iso
+*.jar
+*.rar
+*.tar
+*.zip
 
+# Logs and databases
+*.log
+*.sql
+*.sqlite
+
+# Cache
+*.cache
+
+# Firebase
+.firebase/hosting.QWNjbHVt.cache
